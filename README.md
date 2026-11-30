@@ -1,46 +1,87 @@
 <div align="center">
 
-  **Fullstack Web Developer & Software Engineer**
+# Full Stack Developer
 
-📍 **Argentina (ART / UTC-3)** — *Full Time Zone Alignment with US East Coast (EST)*
+**TypeScript · React / Next.js · Node.js / Bun · Docker · AWS**
 
-[![Email Badge](https://img.shields.io/badge/Email-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:yamil.t.351@proton.me)
-[![GitHub Badge](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Chmod351)
+📍 Argentina (UTC-3), 1–2 hours ahead of the US East Coast · Remote-ready
+
+[![Email](https://img.shields.io/badge/Email-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:8634t0djp@mozmail.com)
+[![Radar org](https://img.shields.io/badge/GitHub-radar--asm-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/radar-asm)
+[![Live demo](https://img.shields.io/badge/Live_demo-Radar-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://radar-dashboard-plum.vercel.app)
 
 </div>
 
 ---
 
-## Featured Project
+## About
 
-### 📡 **Radar — External Attack Surface Monitoring Platform**
-A multi-tenant external attack surface management platform featuring a Next.js/React executive dashboard, a Bun/TypeScript API, and a containerized reconnaissance worker
+Full stack developer with 18 months of professional experience at a software factory, building web products for international clients and working with them directly in English.
 
-* **Architecture:** Decoupled scan orchestration enforcing multi-tenant ownership, RBAC permissions, and isolated worker task dispatch.
-* **Security:** Secured API-to-Worker communication using timestamped **HMAC-SHA256 signatures** to authenticate commands and prevent replay attacks.
-* **Streaming:** Asynchronous ingestion pipelines with **Server-Sent Events (SSE)** and webhooks for real-time target discovery and live telemetry.
-* **Tech Stack:** TypeScript, Bun, Node.js, Next.js (App Router), React, Docker, PostgreSQL, AWS (ECS/Fargate), Security Tooling (Subfinder, Nmap, etc.).
-* 📂 **[GitHub Repository](https://github.com/Chmod351/radar-service)**
+Since April 2026 I've been building **Radar** on my own, an attack surface monitoring platform, to go deeper into backend design, security and distributed systems.
 
-
-## 🛠️ Technical Skills & Stack
-
-| Category | Technologies |
-| :--- | :--- |
-| **Languages & Core** | TypeScript, JavaScript (ES6+), SQL, HTML5/CSS3 |
-| **Backend & Architecture** | Microservices, Event-Driven Architecture, Bun, Node.js, REST APIs, WebSockets, Server-Sent Events (SSE) |
-| **Database & Infrastructure** | PostgreSQL, SQLite, Docker, DinD/DooD, AWS |
-| **Frontend & UI** | React, Next.js (App Router), React Query, Tailwind CSS, Shadcn UI, Recharts |
-| **Testing & Tools** | Jest, Cypress, Git, CI/CD Pipelines, Linux (Arch/Ubuntu/Debian) |
+**Open to:** Full Stack and Backend (TypeScript) roles, remote.
 
 ---
 
-## 💻 About Me
+## Featured project: Radar
 
-I am a self-taught Fullstack Engineer specialized in building high-performance, event-driven microservices and modern web applications. My background is deeply rooted in a passion for **Linux systems administration**, driving my focus toward robust cloud architectures, containerization, and secure, scalable backend design.
+A multi-tenant platform that maps an organization's public-facing assets, tracks how they change between scans, and scores their exposure. Three components, built and deployed solo:
 
-* 🔭 **English Level:** B2 (Professional working proficiency).
-* ⚡ **Workflow:** Arch Linux + Sway, Neovim, Docker-first containerization.
+| Component | Stack |
+| :--- | :--- |
+| **Dashboard** | Next.js (App Router), React, React Query, Tailwind CSS, Recharts |
+| **API** | Bun, TypeScript, domain modules: `users`, `organizations`, `scanner`, `delta` |
+| **Recon worker** | Bun/TypeScript CLI orchestrating Subfinder, Assetfinder, dnsx, Nmap and WhatWeb; published as a Docker image ([source](https://github.com/radar-asm/radar-worker)) |
+
+```mermaid
+flowchart LR
+    U([User]) --> D[Dashboard<br/>Next.js]
+    D -->|REST + SSE| A[API<br/>Bun / TypeScript]
+    A -->|one task per scan| W[Recon worker<br/>AWS ECS/Fargate]
+    W -->|webhook events| A
+    A --> DB[(PostgreSQL)]
+```
+
+### What it does
+
+- **Scan pipeline in three stages:** subdomain discovery → DNS/CDN enrichment → service fingerprinting. Results stream to the API as they arrive.
+- **Isolated execution:** each scan runs as its own AWS ECS/Fargate task, launched by the API. The worker has no inbound port and no Docker socket.
+- **Multi-tenant access model:** tenant → organization → role (`internal_owner`, `external_auditor`, `viewer`). Authorization is enforced in the API, not in the UI.
+- **Authenticated, replay-resistant messaging:** timestamped HMAC-SHA256 signatures between the API and the worker.
+- **Real-time updates:** webhooks for ingestion and Server-Sent Events for live scan telemetry in the dashboard.
+- **Scan history:** change detection between scans (`ADDED`, `REMOVED`, `MUTATION`).
+- **Contextual risk scoring (0–100):** exposure, asset impact, web weaknesses and correlated signals, mapped to Critical / High / Medium / Low.
+
+### Design principles
+
+Rules I wrote down and enforce in the code:
+
+- Collection is not interpretation.
+- Infrastructure intelligence (per IP) is not host-specific HTTP evidence (per hostname).
+- A risk score is a contextual temperature, not a probability of compromise.
+- A CVE match for a detected version is an indicator, not a confirmed vulnerability.
+- A historical "mutation" must be a real observed change, not an artifact of enrichment or serialization.
+
+### Roadmap
+
+Deterministic remediation recommendations for each finding, followed by an on-demand, LLM-assisted view of how an exposure could be abused, aimed at CTOs and CISOs.
+
+> Radar is a personal project for authorized, defensive asset inventory and external attack surface reviews.
+
+
+
+## Stack
+
+| Category | Technologies |
+| :--- | :--- |
+| **Languages** | TypeScript, JavaScript (ES6+), SQL, HTML5/CSS3 |
+| **Frontend** | React, Next.js (App Router), React Query, Tailwind CSS, Shadcn UI, Recharts |
+| **Backend** | Bun, Node.js, REST APIs, webhooks, Server-Sent Events, HMAC authentication, RBAC |
+| **Data & infrastructure** | PostgreSQL, SQLite, Docker, AWS (ECS/Fargate), Vercel |
+| **Testing & tools** | Jest, Cypress, Git, CI/CD, Linux |
+
+**How I work:** Arch Linux + Sway, Neovim, Docker-first. Working English (B2), used daily with international clients.
 
 ---
 
